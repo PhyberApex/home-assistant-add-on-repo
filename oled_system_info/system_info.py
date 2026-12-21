@@ -491,8 +491,8 @@ def main():
     )
 
     # GPIO configuration
-    LED = 23
-    INFO_BTN = 20
+    LED = int(os.environ.get("LED_GPIO", 23))
+    INFO_BTN = int(os.environ.get("BUTTON_GPIO", 20))
 
     log(f"Configuring GPIO - LED: GPIO{LED}" + (f", Button: GPIO{INFO_BTN}" if enable_button else ""))
     chip = gpiod.Chip('gpiochip0')

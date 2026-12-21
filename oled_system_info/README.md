@@ -11,7 +11,7 @@ Displays system information on a 128x32 or 128x64 SSD1306 OLED screen connected 
   screen with a large centered CPU temperature screen
 - Opt-in fan control for PoE HATs with a PCF8574 fan controller (e.g. Waveshare PoE HAT (B))
 - Per-stat visibility toggles and display flip option
-- LED indicator (optional)
+- Configurable LED and button GPIO pins (`led_gpio` and `button_gpio`, BCM `0-27`)
 - Configurable for different Raspberry Pi models
 - Auto-starts with Home Assistant
 
@@ -38,7 +38,7 @@ Displays system information on a 128x32 or 128x64 SSD1306 OLED screen connected 
 See the [original project](https://github.com/leelooauto/system_info) for complete wiring diagram including button and LED connections.
 
 The button is optional — set `enable_button: false` if you don't have one wired (e.g. the
-Waveshare PoE HAT (B), which has no button on GPIO20). Leaving the default `true` with nothing
+Waveshare PoE HAT (B), which has no button on its default `button_gpio`). Leaving the default `true` with nothing
 wired can cause the pin to float and unintentionally trigger a reboot/shutdown; see
 [DOCS.md](./DOCS.md#unwanted-rebootshutdown-shortly-after-startup-no-button-wired).
 
@@ -175,13 +175,14 @@ Once connected via SSH:
 - Click **Install**
 - Wait for installation to complete (may take 10-15 minutes on first build)
 
-### 3. Configure Board Type
+### 3. Configure Board Type and GPIO Pins
 
 Before starting, configure your Raspberry Pi model:
 
 - Go to the **Configuration** tab
 - Select your **Board Type** (e.g., `RASPBERRY_PI_4B`)
 - Select your **Chip Type** (e.g., `BCM2711`)
+- Set `led_gpio` (default `23`) and `button_gpio` (default `20`, range `0-27`) if needed
 - Click **Save**
 
 **Common configurations:**
@@ -231,7 +232,7 @@ PCF8574 fan controller at I2C `0x20` (e.g. Waveshare PoE HAT (B)). See
 
 ### Unexpected Reboot/Shutdown Shortly After Startup
 
-If your board has no button wired to GPIO20 (e.g. the Waveshare PoE HAT (B)) and the add-on
+If your board has no button wired to your configured `button_gpio` (default `20`, e.g. the Waveshare PoE HAT (B)) and the add-on
 reboots or shuts down the system on its own shortly after starting, the pin is floating and being
 misread as a held button press. Set `enable_button: false` to fix this — see
 [DOCS.md](./DOCS.md#unwanted-rebootshutdown-shortly-after-startup-no-button-wired) for details.
@@ -266,7 +267,7 @@ Expected: Device shown at address `3c`
 
 ### Button Not Responding
 
-- Verify GPIO wiring matches the original project
+- Verify `led_gpio` and `button_gpio` match your wiring and the original project
 - Check add-on logs for GPIO errors
 - Ensure button is properly connected with pull-up resistor
 

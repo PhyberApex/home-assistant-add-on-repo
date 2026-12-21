@@ -25,6 +25,8 @@ options:
   show_cpu: true
   show_memory: true
   show_temperature: true
+  led_gpio: 23
+  button_gpio: 20
 schema:
   board_type: "list(RASPBERRY_PI_ZERO|RASPBERRY_PI_ZERO_W|RASPBERRY_PI_2B|RASPBERRY_PI_3B|RASPBERRY_PI_3B_PLUS|RASPBERRY_PI_3A_PLUS|RASPBERRY_PI_4B|RASPBERRY_PI_5|RASPBERRY_PI_CM4)"
   chip_type: "list(BCM2835|BCM2836|BCM2837|BCM2711|BCM2712)"
@@ -39,6 +41,8 @@ schema:
   show_cpu: "bool"
   show_memory: "bool"
   show_temperature: "bool"
+  led_gpio: "int(0,27)"
+  button_gpio: "int(0,27)"
 apparmor: false
 hassio_api: true
 image: "ghcr.io/phyberapex/{arch}-oled-system-info"

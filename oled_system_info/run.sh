@@ -32,6 +32,8 @@ export SHOW_IP=$(bashio::config 'show_ip')
 export SHOW_CPU=$(bashio::config 'show_cpu')
 export SHOW_MEMORY=$(bashio::config 'show_memory')
 export SHOW_TEMPERATURE=$(bashio::config 'show_temperature')
+export LED_GPIO=$(bashio::config 'led_gpio')
+export BUTTON_GPIO=$(bashio::config 'button_gpio')
 
 bashio::log.info "Board: ${BOARD_TYPE}, Chip: ${CHIP_TYPE}, Display: ${DISPLAY_SIZE}, Button: ${ENABLE_BUTTON}, Fan control: ${ENABLE_FAN_CONTROL}"
 bashio::log.info "Starting OLED display script..."
