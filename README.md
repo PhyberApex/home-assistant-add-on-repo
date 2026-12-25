@@ -23,6 +23,10 @@ _Self-hosted BYOS server for [TRMNL](https://usetrmnl.com/) e-ink displays, base
 
 _Add-on to use an OLED for system info and GPIO buttons for shutdown and reboot based on project by [leelooauto](https://github.com/leelooauto/system_info)._
 
+## Author
+
+Made by [Janis Walliser (PhyberApex)](https://phyberapex.de).
+
 <!--
 
 Notes to developers after forking or using the github template feature:
